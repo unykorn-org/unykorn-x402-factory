@@ -166,10 +166,12 @@ function isPaymentOrWriteRequest(request) {
 
 function buildUpstreamRequest(origin, originalUrl, request) {
   const target = new URL(originalUrl.pathname + originalUrl.search, origin);
+  const method = (request.method || 'GET').toUpperCase();
+  const hasBody = method !== 'GET' && method !== 'HEAD' && request.body !== null;
   return new Request(target.toString(), {
-    method: request.method,
+    method,
     headers: request.headers,
-    body: request.method !== 'GET' && request.method !== 'HEAD' ? request.body : undefined,
+    ...(hasBody ? { body: request.body, duplex: 'half' } : {}),
   });
 }
 
@@ -196,8 +198,9 @@ export async function handleRequest(request, env, ctx, deps = {}) {
 
   // Never auto-replay payment-bearing requests or state-mutating POST/PUT/DELETE requests
   if (noReplay) {
+    const upstreamReq = buildUpstreamRequest(primaryOrigin, url, request);
     try {
-      const res = await fetchImpl(buildUpstreamRequest(primaryOrigin, url, request));
+      const res = await fetchImpl(upstreamReq);
       const out = new Response(res.body, res);
       out.headers.set('x-rail-served-by', primaryRegion);
       out.headers.set('x-failover-policy', 'no-replay-strict');
@@ -341,6 +344,33 @@ test('POST with payment-signature never replays onto standby on primary failure'
   assert.equal(calls.length, 1);
   const body = await res.json();
   assert.equal(body.charged, 'unknown');
+});
+
+test('POST with payment-signature forwards cleanly to primary with no-replay-strict policy', async () => {
+  const calls = [];
+  const mockFetch = async (req) => {
+    calls.push(req.url);
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  const res = await handleRequest(
+    new Request('https://client.example.com/api/execute', {
+      method: 'POST',
+      headers: { 'payment-signature': 'signed-proof-xyz' },
+      body: JSON.stringify({ prompt: 'test' }),
+    }),
+    baseEnv,
+    {},
+    { fetch: mockFetch, cache: null }
+  );
+
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-failover-policy'), 'no-replay-strict');
+  assert.equal(res.headers.get('x-rail-served-by'), 'oci-iad');
+  assert.equal(calls.length, 1);
 });
 `;
 

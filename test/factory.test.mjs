@@ -163,14 +163,31 @@ test('end-to-end project generation from 5-chain flagship preset passes all gene
     assert.equal(emojiRe.test(pricingDoc), false);
 
     // 4. Execute the generated repo's own test suites directly in child Node processes
-    execFileSync(process.execPath, ['--test', 'test/generated.test.mjs'], {
+    // Strip NODE_TEST_CONTEXT so nested `node --test` genuinely executes test files
+    const childEnv = { ...process.env };
+    delete childEnv.NODE_TEST_CONTEXT;
+
+    const generatedOut = execFileSync(process.execPath, ['--test', 'test/generated.test.mjs'], {
       cwd: outDir,
-      stdio: 'pipe',
+      env: childEnv,
+      encoding: 'utf8',
     });
-    execFileSync(process.execPath, ['--test', 'deploy/cloudflare/failover-worker/worker.test.mjs'], {
-      cwd: outDir,
-      stdio: 'pipe',
-    });
+    assert.doesNotMatch(generatedOut, /skipping running files/i);
+    assert.match(generatedOut, /pass [1-9]\d*/);
+    assert.match(generatedOut, /fail 0/);
+
+    const workerOut = execFileSync(
+      process.execPath,
+      ['--test', 'deploy/cloudflare/failover-worker/worker.test.mjs'],
+      {
+        cwd: outDir,
+        env: childEnv,
+        encoding: 'utf8',
+      }
+    );
+    assert.doesNotMatch(workerOut, /skipping running files/i);
+    assert.match(workerOut, /pass [1-9]\d*/);
+    assert.match(workerOut, /fail 0/);
 
     // 5. Verify --force protection when generating into non-empty dir without force
     assert.throws(() =>
