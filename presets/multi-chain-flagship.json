@@ -1,0 +1,122 @@
+{
+  "slug": "unykorn-flagship-client",
+  "brandName": "Flagship Institutional x402 API",
+  "operatorName": "Flagship Partner Foundation",
+  "domain": "api.flagship-partner.example",
+  "contactEmail": "ops@flagship-partner.example",
+  "tier": "institutional",
+  "erc8004": {
+    "chain": "eip155:8453",
+    "agentId": "95721",
+    "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+  },
+  "features": {
+    "mcp": true,
+    "cloudflareFailover": true,
+    "cloudLlm": true,
+    "incentivUserOp": true,
+    "guardian": true,
+    "statusDashboard": true
+  },
+  "chains": {
+    "base": {
+      "enabled": true,
+      "payTo": "0x1111111111111111111111111111111111111111"
+    },
+    "incentiv": {
+      "enabled": true,
+      "payTo": "0x2222222222222222222222222222222222222222",
+      "userOpEnabled": true
+    },
+    "polygon": {
+      "enabled": true,
+      "payTo": "0x3333333333333333333333333333333333333333"
+    },
+    "solana": {
+      "enabled": true,
+      "payTo": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
+    },
+    "stellar": {
+      "enabled": true,
+      "payTo": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "flagship-hash-attest",
+      "method": "POST",
+      "path": "/v1/attest/hash",
+      "title": "Cryptographic Payload Attestation",
+      "description": "Computes canonical SHA-256 attestation digest and signed non-custodial execution receipt.",
+      "category": "attestation",
+      "tags": ["security", "attestation"],
+      "priceUsdc": "0.002000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "flagship-risk-screen",
+      "method": "POST",
+      "path": "/v1/compliance/screen",
+      "title": "Counterparty Address Screening",
+      "description": "Multi-chain address screening payload verification with integer atomic metering.",
+      "category": "compliance",
+      "tags": ["compliance", "screening"],
+      "priceUsdc": "0.025000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "flagship-telemetry-quote",
+      "method": "GET",
+      "path": "/v1/market/telemetry",
+      "title": "Multi-Chain Settlement Telemetry",
+      "description": "Live network fee & settlement readiness telemetry across EVM, Solana, and Stellar rails.",
+      "category": "telemetry",
+      "tags": ["telemetry", "multi-chain"],
+      "priceUsdc": "0.001000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "flagship-upstream-oracle",
+      "method": "GET",
+      "path": "/v1/oracle/nav",
+      "title": "Institutional NAV Oracle Proxy",
+      "description": "Proxies signed net-asset-value attestations from the client upstream data feed.",
+      "category": "oracle",
+      "tags": ["oracle", "rwa"],
+      "priceUsdc": "0.010000",
+      "mode": "proxy",
+      "upstreamPath": "/internal/nav"
+    },
+    {
+      "id": "flagship-ai-completions",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "title": "Serverless Cloud LLM Inference",
+      "description": "OpenAI-compatible inference routed through dedicated Cloudflare Workers AI adapter.",
+      "category": "ai",
+      "tags": ["llm", "inference"],
+      "priceUsdc": "0.003000",
+      "mode": "llm"
+    },
+    {
+      "id": "flagship-compliance-dossier",
+      "method": "POST",
+      "path": "/v1/compliance/dossier",
+      "title": "Full Counterparty Dossier",
+      "description": "Institutional due-diligence summary bundle across supported settlement chains.",
+      "category": "compliance",
+      "tags": ["compliance", "enterprise"],
+      "priceUsdc": "0.250000",
+      "mode": "deterministic"
+    }
+  ],
+  "deployment": {
+    "primaryRegion": "oci-iad",
+    "standbyRegion": "aws-eu-west-1",
+    "primaryOrigin": "https://oci.flagship-partner.example",
+    "standbyOrigin": "https://aws.flagship-partner.example",
+    "port": 8402,
+    "upstreamBaseUrl": "https://internal-oracle.flagship-partner.example",
+    "cloudLlmUrl": "https://flagship-cloud-llm.workers.dev"
+  }
+}

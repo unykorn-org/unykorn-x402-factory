@@ -1,0 +1,30 @@
+{
+  "name": "unykorn-x402-factory",
+  "version": "1.0.0",
+  "description": "Turnkey multi-chain x402 API, ERC-8004 discovery, MCP server, and multi-cloud failover generator by UnyKorn LLC.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "unykorn-x402-factory": "./bin/unykorn-x402-factory.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/factory.test.mjs",
+    "validate:presets": "node scripts/validate-presets.mjs"
+  },
+  "keywords": [
+    "x402",
+    "mcp",
+    "erc-8004",
+    "base",
+    "incentiv",
+    "polygon",
+    "solana",
+    "stellar",
+    "non-custodial",
+    "unykorn"
+  ],
+  "author": "UnyKorn LLC",
+  "license": "MIT"
+}

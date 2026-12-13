@@ -1,0 +1,82 @@
+{
+  "slug": "stellar-rwa-rail",
+  "brandName": "Stellar RWA Settlement & Oracle Rail",
+  "operatorName": "Anchor Asset Issuer Ltd",
+  "domain": "rwa.stellar-anchor.example",
+  "tier": "institutional",
+  "features": {
+    "mcp": true,
+    "cloudflareFailover": true,
+    "cloudLlm": true,
+    "incentivUserOp": false,
+    "guardian": true,
+    "statusDashboard": true
+  },
+  "chains": {
+    "stellar": {
+      "enabled": true,
+      "payTo": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+    },
+    "base": {
+      "enabled": true,
+      "payTo": "0x1111111111111111111111111111111111111111"
+    },
+    "polygon": {
+      "enabled": true,
+      "payTo": "0x2222222222222222222222222222222222222222"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "stellar-sep10-verify",
+      "method": "POST",
+      "path": "/stellar/sep10/verify",
+      "title": "SEP-10 Challenge Verification",
+      "description": "Validates Stellar account ownership challenge envelopes with non-custodial receipting.",
+      "category": "identity",
+      "tags": ["stellar", "sep10"],
+      "priceUsdc": "0.005000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "stellar-trustline-audit",
+      "method": "GET",
+      "path": "/stellar/trustline/audit",
+      "title": "USDC Trustline & Limit Check",
+      "description": "Audits Stellar USDC asset issuer authorization and clawback flag posture.",
+      "category": "compliance",
+      "tags": ["stellar", "rwa"],
+      "priceUsdc": "0.003000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "stellar-path-payment",
+      "method": "POST",
+      "path": "/stellar/dex/path-quote",
+      "title": "SDEX Path Payment Quote",
+      "description": "Quotes strict-send/strict-receive settlement paths in 7-decimal Stellar stroops.",
+      "category": "settlement",
+      "tags": ["stellar", "sdex"],
+      "priceUsdc": "0.002000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "stellar-issuer-attestation",
+      "method": "GET",
+      "path": "/stellar/rwa/reserve-proof",
+      "title": "Signed RWA Reserve Proof",
+      "description": "Fetches cryptographically signed reserve attestation report in institutional JSON.",
+      "category": "rwa",
+      "tags": ["stellar", "reserve"],
+      "priceUsdc": "0.050000",
+      "mode": "deterministic"
+    }
+  ],
+  "deployment": {
+    "primaryRegion": "oci-iad",
+    "standbyRegion": "aws-eu-west-1",
+    "primaryOrigin": "https://oci.stellar-anchor.example",
+    "standbyOrigin": "https://aws.stellar-anchor.example",
+    "port": 8404
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "incentiv-aa-rail",
+  "brandName": "Incentiv Smart Account & Paymaster API",
+  "operatorName": "Incentiv Ecosystem Partner",
+  "domain": "aa.incentiv-partner.example",
+  "tier": "growth",
+  "erc8004": {
+    "chain": "eip155:8453",
+    "agentId": "95721",
+    "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+  },
+  "features": {
+    "mcp": true,
+    "cloudflareFailover": true,
+    "cloudLlm": false,
+    "incentivUserOp": true,
+    "guardian": true,
+    "statusDashboard": true
+  },
+  "chains": {
+    "incentiv": {
+      "enabled": true,
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "userOpEnabled": true
+    },
+    "base": {
+      "enabled": true,
+      "payTo": "0x2222222222222222222222222222222222222222"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "incentiv-aa-derive",
+      "method": "POST",
+      "path": "/incentiv/aa/derive-smart-account",
+      "title": "Derive Incentiv Smart Account",
+      "description": "Computes counterfactual ERC-4337 Smart Account address from owner EOA.",
+      "category": "account-abstraction",
+      "tags": ["incentiv", "erc4337"],
+      "priceUsdc": "0.001000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "incentiv-paymaster-quote",
+      "method": "POST",
+      "path": "/incentiv/paymaster/quote",
+      "title": "USDC Gas Paymaster Quote",
+      "description": "Estimates USDC gas sponsorship fee for gasless Incentiv UserOperations.",
+      "category": "paymaster",
+      "tags": ["incentiv", "paymaster"],
+      "priceUsdc": "0.002000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "incentiv-userop-decode",
+      "method": "POST",
+      "path": "/incentiv/aa/decode-userop",
+      "title": "Decode UserOperation Calldata",
+      "description": "Breaks down batched executeBatch call arrays for pre-signing inspection.",
+      "category": "account-abstraction",
+      "tags": ["incentiv", "userop"],
+      "priceUsdc": "0.001000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "incentiv-ecosystem-status",
+      "method": "GET",
+      "path": "/incentiv/chain/summary",
+      "title": "Incentiv Chain 24101 Summary",
+      "description": "Returns canonical EntryPoint, Factory, Paymaster, and USDC asset constants.",
+      "category": "chain",
+      "tags": ["incentiv", "chain"],
+      "priceUsdc": "0.001500",
+      "mode": "deterministic"
+    }
+  ],
+  "deployment": {
+    "primaryRegion": "oci-iad",
+    "standbyRegion": "aws-eu-west-1",
+    "primaryOrigin": "https://oci.incentiv-partner.example",
+    "standbyOrigin": "https://aws.incentiv-partner.example",
+    "port": 8405
+  }
+}

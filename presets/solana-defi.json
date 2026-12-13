@@ -1,0 +1,78 @@
+{
+  "slug": "solana-defi-rail",
+  "brandName": "Solana DeFi Intelligence Rail",
+  "operatorName": "Solana Partner Labs",
+  "domain": "x402.solana-partner.example",
+  "tier": "growth",
+  "features": {
+    "mcp": true,
+    "cloudflareFailover": true,
+    "cloudLlm": false,
+    "incentivUserOp": false,
+    "guardian": true,
+    "statusDashboard": true
+  },
+  "chains": {
+    "solana": {
+      "enabled": true,
+      "payTo": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
+    },
+    "base": {
+      "enabled": true,
+      "payTo": "0x1111111111111111111111111111111111111111"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "sol-pool-quote",
+      "method": "GET",
+      "path": "/solana/pool/quote",
+      "title": "CLMM Pool Liquidity Quote",
+      "description": "Returns deterministic tick depth and slippage estimation for SPL USDC pools.",
+      "category": "defi",
+      "tags": ["solana", "liquidity"],
+      "priceUsdc": "0.002000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "sol-token-safety",
+      "method": "POST",
+      "path": "/solana/token/safety",
+      "title": "SPL Mint Authority Audit",
+      "description": "Verifies mint/freeze authority revocation and metadata hash for an SPL token.",
+      "category": "security",
+      "tags": ["solana", "spl"],
+      "priceUsdc": "0.005000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "sol-priority-fee",
+      "method": "GET",
+      "path": "/solana/fees/priority",
+      "title": "Priority Compute Unit Fee Advisor",
+      "description": "Computes slot-level priority fee percentiles for reliable Solana transaction landing.",
+      "category": "fees",
+      "tags": ["solana", "gas"],
+      "priceUsdc": "0.001000",
+      "mode": "deterministic"
+    },
+    {
+      "id": "sol-tx-simulate",
+      "method": "POST",
+      "path": "/solana/tx/simulate",
+      "title": "Deterministic Instruction Pre-Check",
+      "description": "Validates account writable locks and computes CU budget estimates before signing.",
+      "category": "execution",
+      "tags": ["solana", "simulation"],
+      "priceUsdc": "0.004000",
+      "mode": "deterministic"
+    }
+  ],
+  "deployment": {
+    "primaryRegion": "oci-iad",
+    "standbyRegion": "aws-eu-west-1",
+    "primaryOrigin": "https://oci.solana-partner.example",
+    "standbyOrigin": "https://aws.solana-partner.example",
+    "port": 8403
+  }
+}
